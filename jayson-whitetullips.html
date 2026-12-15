@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>White Tullips for Erp</title>
+<title>Tulips para sa'yo</title>
 <style>
   body{margin:0;min-height:100vh;background:#12372f;color:#fff4ee;font-family:Georgia,serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
   h1{font-weight:normal;font-style:italic;font-size:clamp(2rem,9vw,3rem);margin:0 0 8px}
@@ -29,10 +29,37 @@
   #message{width:min(760px,calc(100vw - 32px));margin:0 auto}
   #message p{max-width:none}
   body{background:radial-gradient(circle at 75% 8%,#33558f 0,#152a4a 40%,#070f20 100%) fixed}
+  body{padding-top:120px}
+  .hero{position:fixed;top:0;left:0;width:clamp(50px,9vw,72px);z-index:0;pointer-events:none;animation:tour 13s cubic-bezier(.45,0,.55,1) both;filter:drop-shadow(0 0 8px #ff9d2e99)}
+  .hero svg{width:100%;height:auto;overflow:visible;filter:none;animation:bob 2.4s ease-in-out 13s infinite alternate}
+  @keyframes tour{
+    0%{transform:translate(-20vw,78vh)}
+    18%{transform:translate(3vw,55vh)}
+    36%{transform:translate(4vw,6vh)}
+    58%{transform:translate(88vw,8vh)}
+    80%{transform:translate(90vw,62vh)}
+    100%{transform:translate(clamp(26px,7vw,90px),44px)}}
+  @keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+  @media (prefers-reduced-motion:reduce){.hero,.hero svg{animation:none}.hero{transform:translate(clamp(26px,7vw,90px),44px)}}
 </style>
 </head>
 <body>
 <svg aria-hidden="true" viewBox="305 -34 70 68" style="position:fixed;top:16px;right:5vw;width:clamp(48px,8vw,90px);filter:drop-shadow(0 0 10px #fdf1b8)"><path d="M340-30A32 32 0 1 0 366 18A26 26 0 0 1 340-30Z" fill="#fdf1b8"/></svg>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 70 135">
+  <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd36b"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs>
+  <path d="M33 104Q35 135 37 104Z" fill="url(#fl)" transform="scale(1.6 1) translate(-13 0)"/>
+  <path d="M25 70L26 104H33L34 70ZM36 70L37 104H44L43 70Z" fill="#c1121f" stroke="#7a0a12" stroke-width="1.2"/>
+  <path d="M25 104H34V110H24ZM36 104H45V110H35Z" fill="#f5b301" stroke="#a87800" stroke-width="1.2"/>
+  <rect x="24" y="36" width="22" height="36" rx="7" fill="#c1121f" stroke="#7a0a12" stroke-width="1.5"/>
+  <circle cx="35" cy="50" r="5" fill="#f5b301"/>
+  <rect x="24" y="64" width="22" height="6" fill="#f5b301"/>
+  <path d="M26 40L18 56L26 64" fill="none" stroke="#c1121f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="26" cy="64" r="4.5" fill="#f5b301"/>
+  <path d="M44 40L52 56L44 64" fill="none" stroke="#c1121f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="64" r="4.5" fill="#f5b301"/>
+  <circle cx="35" cy="26" r="10" fill="#f5b301" stroke="#a87800" stroke-width="1.5"/>
+  <path d="M27 25H43V30H27Z" fill="#c1121f"/>
+</svg></div>
 <main id="card">
   <h1 id="title"></h1>
   <svg viewBox="0 0 400 440" role="img" aria-label="White tulip garden">
@@ -46,13 +73,13 @@
     <path d="M0 425Q100 385 200 405T400 400V440H0Z" fill="#1d4a37"/>
   </svg>
   <div id="message"></div>
-  <button class="later" id="again">Repeat</button>
+  <button class="later" id="again">Ulitin</button>
 </main>
 <script>
 // ===== PALITAN MO ITO =====
-const TITLE = "To my Favorite Friend";
+const TITLE = "Para sa'yo";
 const MESSAGE = [
-  "Hi Erp",
+   "Hi Erp",
   "Why white tullips? Kasi this flower symbolizes peace and calmn.",
   "And everytime kasama kita, that's what I always felt. Thank you Erp.",
   "Words are not enough, how much I appreciate you, you don't know but you've help me a lot. ",
@@ -61,11 +88,7 @@ const MESSAGE = [
   "May you achieve all things you want in life, and I'll be one of the person who'll celebrate once you become CPA next year,so Hwaiting, you got it already! ",
   " ",
   " ",
-  " ",
-  " ",
-  " ",
-  " ",
-  " "
+  "🤍"
 ];
 // ==========================
 
