@@ -18,11 +18,12 @@
   @keyframes show{to{opacity:1}}
   @media (prefers-reduced-motion:reduce){.stem,.bloom,.later{animation-duration:.01s;animation-delay:0s!important}}
   body{background:radial-gradient(circle at 50% 35%,#2f6b58 0,#12372f 45%,#07201c 100%);overflow-x:hidden}
-  h1{text-shadow:0 0 18px #cfeac077}
+  h1{text-shadow:0 0 18px #cfeac077;margin-bottom:70px}
   svg{overflow:visible;filter:drop-shadow(0 8px 14px #0007)}
   main{position:relative;z-index:1}
-  .sway{transform-box:fill-box;transform-origin:30% 0;animation:sway 3.5s ease-in-out infinite alternate}
-  @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  #roses{filter:drop-shadow(0 0 6px #ffffff77)}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
   .fly{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 3px #fff3b088;animation:fly ease-in-out infinite alternate;pointer-events:none}
   @keyframes fly{from{opacity:.1;transform:translate(0,0)}to{opacity:.9;transform:translate(25px,-60px)}}
   @media (prefers-reduced-motion:reduce){.sway,.fly{animation:none}}
@@ -30,17 +31,11 @@
   #message p{max-width:none}
   body{background:radial-gradient(circle at 75% 8%,#33558f 0,#152a4a 40%,#070f20 100%) fixed}
   body{padding-top:120px}
-  .hero{position:fixed;top:0;left:0;width:clamp(50px,9vw,72px);z-index:0;pointer-events:none;animation:tour 13s cubic-bezier(.45,0,.55,1) both;filter:drop-shadow(0 0 8px #ff9d2e99)}
-  .hero svg{width:100%;height:auto;overflow:visible;filter:none;animation:bob 2.4s ease-in-out 13s infinite alternate}
-  @keyframes tour{
-    0%{transform:translate(-20vw,78vh)}
-    18%{transform:translate(3vw,55vh)}
-    36%{transform:translate(4vw,6vh)}
-    58%{transform:translate(88vw,8vh)}
-    80%{transform:translate(90vw,62vh)}
-    100%{transform:translate(clamp(26px,7vw,90px),44px)}}
+  .hero{position:fixed;top:0;left:0;width:clamp(50px,9vw,72px);z-index:0;pointer-events:none;transform:translate(clamp(26px,7vw,90px),44px);animation:appear 2s ease-out 1s both;filter:drop-shadow(0 0 8px #ff9d2e99)}
+  .hero svg{width:100%;height:auto;overflow:visible;filter:none;animation:bob 2.4s ease-in-out 3s infinite alternate}
+  @keyframes appear{from{opacity:0;transform:translate(clamp(26px,7vw,90px),70px) scale(.5)}to{opacity:1;transform:translate(clamp(26px,7vw,90px),44px) scale(1)}}
   @keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
-  @media (prefers-reduced-motion:reduce){.hero,.hero svg{animation:none}.hero{transform:translate(clamp(26px,7vw,90px),44px)}}
+  @media (prefers-reduced-motion:reduce){.hero,.hero svg{animation:none}}
 </style>
 </head>
 <body>
@@ -65,12 +60,16 @@
   <svg viewBox="0 0 400 440" role="img" aria-label="White tulip garden">
     <defs>
       <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cc47a"/><stop offset="1" stop-color="#2f6b45"/></linearGradient>
-      <radialGradient id="bell" cx=".4" cy=".35" r=".8"><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#d5e8c6"/></radialGradient>
+      <linearGradient id="blade" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#2f6b45"/><stop offset="1" stop-color="#8cc47a"/></linearGradient>
+      <linearGradient id="tpL" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fbfcfd"/><stop offset=".6" stop-color="#ffffff"/></linearGradient>
+      <linearGradient id="tpR" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fbfcfd"/><stop offset=".6" stop-color="#ffffff"/></linearGradient>
+      <linearGradient id="tpM" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient>
     </defs>
     <g id="stems"></g>
     <g id="leaves" class="later" style="animation-delay:1s" fill="#4f8a5e"></g>
     <g id="roses"></g>
-    <path d="M0 425Q100 385 200 405T400 400V440H0Z" fill="#1d4a37"/>
+    <path d="M0 434Q100 424 200 430T400 428V440H0Z" fill="#1d4a37"/>
+    <g id="grass" class="later" style="animation-delay:.6s"></g>
   </svg>
   <div id="message"></div>
   <button class="later" id="again">Friend</button>
@@ -103,19 +102,27 @@ function add(parent, tag, attrs, delay) {
 // stems: [base x, bend x, bend y, tip x, tip y]
 const stems = [[110,95,240,65,185],[145,120,200,120,90],[195,190,200,200,45],[255,280,200,285,90],[290,310,250,338,185],[180,170,280,150,205],[225,235,270,255,200]];
 stems.forEach(([bx,cx,cy,ex,ey], i) => {
-  add("stems", "path", {class:"stem", d:`M${bx} 415 Q${cx} ${cy} ${ex} ${ey}`}, i*.15);
+  add("stems", "path", {class:"stem", d:`M${bx} 430 Q${cx} ${cy} ${ex} ${ey}`}, i*.15);
   const spot = add("roses", "g", {transform:`translate(${ex} ${ey})`});
   const g = document.createElementNS(NS, "g");
   g.setAttribute("class", "bloom");
   g.style.animationDelay = (1.1 + i*.2) + "s";
-  g.innerHTML = `<g class="sway" style="animation-delay:-${i*.7}s">
-    <path d="M-24-25C-34 5-20 26 0 26S34 5 24-25L12-14 0-40-12-14Z" fill="#e4eadf" stroke="#aab8a4" stroke-width="1.5"/>
-    <path d="M-24-25C-4-18 6 8 0 26C-26 26-32 2-24-25ZM24-25C4-18-6 8 0 26C26 26 32 2 24-25Z" fill="#fffef8" stroke="#bfcab8" stroke-width="1.5"/></g>`;
+  g.innerHTML = `<g class="sway" style="animation-delay:-${i*.7}s"><g transform="translate(0 -26) scale(1.05)">
+    <path d="M-13-24L0-48 13-24C16 0 9 22 0 31C-9 22-16 0-13-24Z" fill="url(#tpM)" stroke="#dde4e8" stroke-width="1.3"/>
+    <path d="M-27-32C-40-4-28 24 0 33C-9 14-12-8-12-30C-18-32-23-33-27-32Z" fill="url(#tpL)" stroke="#dde2e5" stroke-width="1.3"/>
+    <path d="M27-32C40-4 28 24 0 33C9 14 12-8 12-30C18-32 23-33 27-32Z" fill="url(#tpR)" stroke="#dde2e5" stroke-width="1.3"/>
+    <path d="M-5-30C-3-12-2 6 0 22M5-30C3-12 2 6 0 22" stroke="#eef2f4" stroke-width="1" fill="none"/>
+    <ellipse cx="0" cy="31" rx="7" ry="3" fill="#e4f0dc" opacity=".7"/></g></g>`;
   spot.appendChild(g);
 });
-// leaves rising from the ground
-[[95,20,260],[100,150,230],[200,120,280],[205,290,270],[300,250,235],[305,385,265]].forEach(([bx,tx,ty]) =>
-  add("leaves", "path", {d:`M${bx} 420Q${tx-35} ${ty+80} ${tx} ${ty}Q${tx+35} ${ty+80} ${bx} 420Z`, fill:"url(#leaf)", stroke:"#a9d693", "stroke-width":1.5}));
+// slim tulip leaves rising from the ground
+[[100,45,285],[120,150,250],[195,120,300],[205,285,295],[290,255,255],[300,365,285]].forEach(([bx,tx,ty]) =>
+  add("leaves", "path", {d:`M${bx} 432Q${tx-12} ${ty+90} ${tx} ${ty}Q${tx+10} ${ty+90} ${bx+6} 432Z`, fill:"url(#leaf)", stroke:"#a9d693", "stroke-width":1}));
+// thin grass blades along the ground
+for (let x = 4; x < 400; x += 6 + Math.random()*4) {
+  const h = 12 + Math.random()*20, lean = (Math.random()-.5)*14;
+  add("grass", "path", {d:`M${x} 434Q${x+lean/2} ${434-h*.6} ${x+lean} ${434-h}Q${x+lean/2+2} ${434-h*.5} ${x+2.2} 434Z`, fill:"url(#blade)"});
+}
 for (let i = 0; i < 18; i++) {
   const f = document.createElement("span");
   f.className = "fly";
